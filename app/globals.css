@@ -1,0 +1,79 @@
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-bricolage: 'Bricolage Grotesque', sans-serif;
+  --font-dm-sans: 'DM Sans', sans-serif;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-bricolage), sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium
+    hover:bg-blue-700 transition-colors duration-150;
+  }
+  .btn-green {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-green-600 text-white text-sm font-medium
+    hover:bg-green-700 transition-colors duration-150;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-brand-border text-brand-muted text-sm font-medium
+    hover:bg-brand-bg hover:text-brand-text transition-colors duration-150;
+  }
+  .card {
+    @apply bg-white border border-brand-border rounded-[14px] p-5
+    transition-all duration-200 hover:shadow-card-hover hover:border-gray-300;
+  }
+  .section-title {
+    @apply font-display text-2xl font-bold text-brand-text;
+  }
+  .badge-free {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full bg-green-50 text-green-800 border border-green-200;
+  }
+  .badge-freemium {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200;
+  }
+  .badge-paid {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 border border-purple-200;
+  }
+}
+
+/* Dot grid pattern */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(0,0,0,.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Hindi font */
+.font-devanagari {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+/* Horizontal scroll snap */
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+}
+.scroll-snap-start {
+  scroll-snap-align: start;
+}
+
+/* Animate fade up */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.5s ease forwards;
+}
